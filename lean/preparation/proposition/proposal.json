@@ -1,0 +1,109 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Does the following equivalence hold for every finite simple graph $G$?",
+      "id": "finite-graph-domain",
+      "lean_fragment": "∀ (n : ℕ) (G : SimpleGraph (Fin n)),",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Graphs are undirected. A fort is a nonempty set $F\\subseteq V(G)$ such that every vertex outside $F$ has a number of neighbors in $F$ different from one.",
+      "id": "fort",
+      "lean_fragment": "exact F.Nonempty ∧ ∀ v ∉ F, (F.filter (G.Adj v)).card ≠ 1",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The fort number $\\mathrm{ft}(G)$ is the maximum size of a family of pairwise disjoint forts.",
+      "id": "fort-number",
+      "lean_fragment": "noncomputable def CameronFortEquality.fortNumber {n : ℕ} (G : SimpleGraph (Fin n)) : ℕ :=\n  sSup {k | ∃ C : Finset (Finset (Fin n)), C.card = k ∧\n    (∀ F ∈ C, CameronFortEquality.IsFort G F) ∧\n    ∀ F ∈ C, ∀ H ∈ C, F ≠ H → Disjoint F H}",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "In the zero forcing process, a filled vertex with exactly one unfilled neighbor can fill that neighbor. The zero forcing number $Z(G)$ is the smallest size of an initial set that can fill the graph. By Theorems 1.3 and 1.4, this is the smallest size of a set meeting every fort.",
+      "id": "zero-forcing-number",
+      "lean_fragment": "noncomputable def CameronFortEquality.zeroForcingNumber {n : ℕ}\n    (G : SimpleGraph (Fin n)) : ℕ :=\n  sInf {k | ∃ S : Finset (Fin n), S.card = k ∧\n    ∀ F, CameronFortEquality.IsFort G F → (S ∩ F).Nonempty}",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The fractional zero forcing number $Z^*(G)$ is the minimum of $\\sum_{v\\in V(G)}w_v$ over nonnegative real weights with $\\sum_{v\\in F}w_v\\ge1$ for every fort $F$. It suffices to impose the constraints on inclusion-minimal forts, since every fort contains a minimal fort. All three numbers are zero on the empty graph.",
+      "id": "fractional-zero-forcing-number",
+      "lean_fragment": "noncomputable def CameronFortEquality.fractionalZeroForcingNumber {n : ℕ}\n    (G : SimpleGraph (Fin n)) : ℝ :=\n  sInf {z | ∃ w : Fin n → ℝ, z = ∑ v, w v ∧\n    (∀ v, 0 ≤ w v) ∧ ∀ F, CameronFortEquality.IsFort G F → 1 ≤ ∑ v ∈ F, w v}",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Does the following equivalence hold for every finite simple graph $G$?\n$$\nZ^*(G)=Z(G)\\quad\\Longleftrightarrow\\quad \\mathrm{ft}(G)=Z(G).\n$$",
+      "id": "equivalence",
+      "lean_fragment": "def wishpool_target_prop : Prop :=\n  ∀ (n : ℕ) (G : SimpleGraph (Fin n)),\n    (CameronFortEquality.fractionalZeroForcingNumber G =\n      (CameronFortEquality.zeroForcingNumber G : ℝ)) ↔\n    CameronFortEquality.fortNumber G = CameronFortEquality.zeroForcingNumber G",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-eb7e96a2051c04d681ecf8b17e2b88e66b361e09",
+  "reading": {
+    "en": {
+      "contribution": "The frozen proposition captures both implications on all finite simple graphs using fort packings, integral fort transversals and their fractional relaxation.",
+      "credit": "Thomas R. Cameron, Leslie Hogben, Franklin H. J. Kenter, Seyed Ahmad Mojallal, and Houston Schuerger ask the same question in arXiv:2310.17904v1 (2023), Question 4.10, p. 13. It is also Question 4.10 in v2 and Question 4.24 on p. 235 of the journal version. Cameron et al. give the reverse implication and the tree case in v3. Seyed Ahmad Mojallal gives the counterexample in arXiv:2612.08785v1, Theorem 1.2 and Corollary 4.6.",
+      "motivation": "A positive answer would force a disjoint fort packing whenever the fractional covering optimum equals the zero forcing number.",
+      "statement": "Does the following equivalence hold for every finite simple graph $G$?\n$$\nZ^*(G)=Z(G)\\quad\\Longleftrightarrow\\quad \\mathrm{ft}(G)=Z(G).\n$$",
+      "title": "Cameron et al.’s Question 4.17 on equality of fractional zero forcing, zero forcing, and fort numbers"
+    },
+    "zh": {
+      "contribution": "冻结命题使用堡垒匹配、堡垒横截集与分数覆盖，在所有有限简单图上陈述等价的两个方向。",
+      "credit": "Cameron、Hogben、Kenter、Mojallal 和 Schuerger 于 2023 年在 arXiv:2310.17904v1 提出问题 4.10。v3 编为问题 4.17，期刊版第 235 页编为问题 4.24。原文证明反向及树情形，后由 Seyed Ahmad Mojallal 在 arXiv:2612.08785v1 定理 1.2 与推论 4.6 否证前向。",
+      "motivation": "肯定答案意味着，只要堡垒分数覆盖的最优值等于零迫数，就存在同样大小的两两不交堡垒族。",
+      "statement": "对每一个有限简单图 $G$，下列等价关系是否成立？\n$$\nZ^*(G)=Z(G)\\quad\\Longleftrightarrow\\quad \\mathrm{ft}(G)=Z(G).\n$$",
+      "title": "Cameron 等人的问题 4.17：分数零迫数、零迫数与堡垒数的相等关系"
+    }
+  },
+  "repository": "lean4human/L4H-20261209-001414-795B-CameronFractionalZeroForcingFortEquality",
+  "review_scope": {
+    "boundary_cases": "Empty and disconnected graphs and isolated vertices are permitted. All three invariants are zero on the empty graph.",
+    "correspondence": {
+      "conclusion": "Z*(G) = Z(G) if and only if ft(G) = Z(G).",
+      "correspondence": "Fin n covers all finite vertex sets by relabeling. Finset filters encode outside neighbor counts, finite families encode packings and intersections encode transversals. The corresponding extrema are attained.",
+      "definitions": "Fort, disjoint fort packing, fort transversal and fractional transversal, as defined in Sections 1 and 2.",
+      "hypotheses": "Every finite simple undirected graph.",
+      "reviewer": "site-review-MfeRdUnSm867Az4wYzR1ZuOQ1rxmhgcfRGUN8zu_Bow",
+      "scope": "This is the full biconditional on a single graph. The two nullity inequalities, product questions and color-change-rule questions have separate targets.",
+      "source_statement": "Cameron et al., arXiv:2310.17904v3, §4.1, Question 4.17, p. 16. “Is it the case that Z*(G) = Z(G) if and only if ft(G) = Z(G) for all graphs G?”"
+    },
+    "dependencies": "Cameron et al. v3, Theorems 1.3–1.4, Observation 2.2, Definition 2.3, (2.2), and Theorem 4.15. Independent compilation of the frozen Target.lean used Lean 4.35.0 and Mathlib 56a005855ea17e0b0958f73ec801ae140b0a1679.",
+    "domains": "All simple graphs on Fin n for every natural n, natural-valued fort and zero forcing numbers, and real fractional zero forcing number.",
+    "nonvacuity": "Each extremum has feasible inputs. The 11-vertex G₂,₂ makes one implication false.",
+    "preparer": "site-publication-eb7e96a2051c04d681ecf8b17e2b88e66b361e09",
+    "reviewer": "site-review-MfeRdUnSm867Az4wYzR1ZuOQ1rxmhgcfRGUN8zu_Bow",
+    "source_sha256": "961b93519f8cb74401083fbc50a185d2439c82ae55e00e9f69ff687e6dad9a87",
+    "target_digest": "9209297a56c023a5c7ea441df22304b99390af40ebacb658ea22445079859bc3"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Thomas R. Cameron",
+      "Leslie Hogben",
+      "Franklin H. J. Kenter",
+      "Seyed Ahmad Mojallal",
+      "Houston Schuerger"
+    ],
+    "locator": "arXiv:2310.17904v3, §4.1, Question 4.17, printed and PDF p. 16, following Table 4.1. The question is restated in §6.3, p. 23, and Table 6.2, p. 24.",
+    "path": "README.md",
+    "prior_credit": "Cameron, Hogben, Kenter, Mojallal, and Schuerger asked the question in 2023. Their inequality (2.2) in v3 proves that ft(G) = Z(G) implies Z*(G) = Z(G), and Theorem 4.15 gives the equivalence for trees. Mojallal disproves the other implication in Theorem 1.2 of arXiv:2612.08785v1. Corollary 4.6 gives the eleven-vertex example G₂,₂ with ft = 1 and Z* = Z = 2.",
+    "revision": "eb7e96a2051c04d681ecf8b17e2b88e66b361e09",
+    "sha256": "961b93519f8cb74401083fbc50a185d2439c82ae55e00e9f69ff687e6dad9a87"
+  },
+  "source_digest": "961b93519f8cb74401083fbc50a185d2439c82ae55e00e9f69ff687e6dad9a87",
+  "sources": {
+    "README.md": {
+      "sha256": "961b93519f8cb74401083fbc50a185d2439c82ae55e00e9f69ff687e6dad9a87"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib.Combinatorics.SimpleGraph.Basic\nimport Mathlib.Topology.Algebra.Ring.Real\n\nopen scoped BigOperators\n\n/-- A fort is nonempty and has no outside vertex with exactly one neighbor in it. -/\ndef CameronFortEquality.IsFort {n : ℕ} (G : SimpleGraph (Fin n))\n    (F : Finset (Fin n)) : Prop := by\n  classical\n  exact F.Nonempty ∧ ∀ v ∉ F, (F.filter (G.Adj v)).card ≠ 1\n\n/-- The maximum cardinality of a pairwise disjoint family of forts. -/\nnoncomputable def CameronFortEquality.fortNumber {n : ℕ} (G : SimpleGraph (Fin n)) : ℕ :=\n  sSup {k | ∃ C : Finset (Finset (Fin n)), C.card = k ∧\n    (∀ F ∈ C, CameronFortEquality.IsFort G F) ∧\n    ∀ F ∈ C, ∀ H ∈ C, F ≠ H → Disjoint F H}\n\n/-- By Cameron et al., Theorem 1.4, meeting every fort is equivalent to zero forcing. -/\nnoncomputable def CameronFortEquality.zeroForcingNumber {n : ℕ}\n    (G : SimpleGraph (Fin n)) : ℕ :=\n  sInf {k | ∃ S : Finset (Fin n), S.card = k ∧\n    ∀ F, CameronFortEquality.IsFort G F → (S ∩ F).Nonempty}\n\n/-- The minimum total weight of a nonnegative real cover of the forts. -/\nnoncomputable def CameronFortEquality.fractionalZeroForcingNumber {n : ℕ}\n    (G : SimpleGraph (Fin n)) : ℝ :=\n  sInf {z | ∃ w : Fin n → ℝ, z = ∑ v, w v ∧\n    (∀ v, 0 ≤ w v) ∧ ∀ F, CameronFortEquality.IsFort G F → 1 ≤ ∑ v ∈ F, w v}\n\n/-- Cameron et al., arXiv:2310.17904v3, §4.1, Question 4.17. -/\ndef wishpool_target_prop : Prop :=\n  ∀ (n : ℕ) (G : SimpleGraph (Fin n)),\n    (CameronFortEquality.fractionalZeroForcingNumber G =\n      (CameronFortEquality.zeroForcingNumber G : ℝ)) ↔\n    CameronFortEquality.fortNumber G = CameronFortEquality.zeroForcingNumber G\n",
+    "state": "preparing",
+    "target_digest": "9209297a56c023a5c7ea441df22304b99390af40ebacb658ea22445079859bc3"
+  },
+  "target_id": "proposition"
+}
