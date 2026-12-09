@@ -24,6 +24,30 @@
           "value": "此题询问，当堡垒分数覆盖的最优值等于整数零迫数时，是否必有同样大小的两两不交堡垒族。"
         }
       },
+      "review": {
+        "boundary_cases": "Empty and disconnected graphs and isolated vertices are permitted. All three invariants are zero on the empty graph.",
+        "correspondence": {
+          "conclusion": "Z*(G) = Z(G) if and only if ft(G) = Z(G).",
+          "correspondence": "Fin n covers all finite vertex sets by relabeling. Finset filters encode outside neighbor counts, finite families encode packings and intersections encode transversals. The corresponding extrema are attained.",
+          "definitions": "Fort, disjoint fort packing, fort transversal and fractional transversal, as defined in Sections 1 and 2.",
+          "hypotheses": "Every finite simple undirected graph.",
+          "reviewer": "site-review-MfeRdUnSm867Az4wYzR1ZuOQ1rxmhgcfRGUN8zu_Bow",
+          "scope": "This is the full biconditional on a single graph. The two nullity inequalities, product questions and color-change-rule questions have separate targets.",
+          "source_statement": "Cameron et al., arXiv:2310.17904v3, §4.1, Question 4.17, p. 16. “Is it the case that Z*(G) = Z(G) if and only if ft(G) = Z(G) for all graphs G?”"
+        },
+        "dependencies": "Cameron et al. v3, Theorems 1.3–1.4, Observation 2.2, Definition 2.3, (2.2), and Theorem 4.15. Independent compilation of the frozen Target.lean used Lean 4.35.0 and Mathlib 56a005855ea17e0b0958f73ec801ae140b0a1679.",
+        "domains": "All simple graphs on Fin n for every natural n, natural-valued fort and zero forcing numbers, and real fractional zero forcing number.",
+        "evidence": {
+          "audit_sha256": "0913eae05f9255814a5e39dbdfcff3b03b42b2e6e3e72086a7dc3f8a2e6cc519",
+          "owner_pull_request": 1,
+          "proposal_sha256": "73c0a8f91e180d3fdd3e562233d7df79b7256270e76d1b3cdfc158d01646f705"
+        },
+        "nonvacuity": "Each extremum has feasible inputs. The 11-vertex G₂,₂ makes one implication false.",
+        "preparer": "site-publication-eb7e96a2051c04d681ecf8b17e2b88e66b361e09",
+        "reviewer": "site-review-MfeRdUnSm867Az4wYzR1ZuOQ1rxmhgcfRGUN8zu_Bow",
+        "source_sha256": "961b93519f8cb74401083fbc50a185d2439c82ae55e00e9f69ff687e6dad9a87",
+        "target_digest": "9209297a56c023a5c7ea441df22304b99390af40ebacb658ea22445079859bc3"
+      },
       "source": {
         "authors": [
           "Thomas R. Cameron",
@@ -38,7 +62,7 @@
         "revision": "eb7e96a2051c04d681ecf8b17e2b88e66b361e09",
         "sha256": "961b93519f8cb74401083fbc50a185d2439c82ae55e00e9f69ff687e6dad9a87"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "9209297a56c023a5c7ea441df22304b99390af40ebacb658ea22445079859bc3"
     }
   }
