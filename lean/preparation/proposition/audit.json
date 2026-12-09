@@ -1,0 +1,85 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The target includes the empty graph, edgeless graphs, disconnected graphs and isolated vertices.",
+      "clause": "finite-graph-domain",
+      "conclusion": "The universal domain has all finite graphs up to relabeling.",
+      "definitions": "A bijection from any finite vertex set to Fin n preserves adjacency and all three invariants.",
+      "dependencies": "Cameron et al., arXiv:2310.17904v3, §4.1, Question 4.17, p. 16. Section 1 introduces finite graphs and the standard color-change rule.",
+      "hypotheses": "The graph is finite, simple, and undirected.",
+      "nonvacuity": "Every n admits an edgeless graph. The later counterexample has order 11.",
+      "quantifiers": "Every order n and every symmetric, irreflexive adjacency relation on Fin n.",
+      "scope_and_credit": "Thomas R. Cameron, Leslie Hogben, Franklin H. J. Kenter, Seyed Ahmad Mojallal, and Houston Schuerger ask the same question in arXiv:2310.17904v1 (2023), Question 4.10, p. 13. It is also Question 4.10 in v2 and Question 4.24 on p. 235 of the journal version.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "An isolated vertex is a singleton fort. The empty graph has no forts.",
+      "clause": "fort",
+      "conclusion": "The Lean predicate is precisely the fort predicate.",
+      "definitions": "The adjacency filter counts exactly the neighbors of the outside vertex in F.",
+      "dependencies": "Cameron et al. v3, p. 2, fort definition preceding Theorem 1.3.",
+      "hypotheses": "The fort is nonempty. Each outside vertex is tested.",
+      "nonvacuity": "The full vertex set of each nonempty graph is a fort.",
+      "quantifiers": "All finite vertex subsets F and all vertices outside F.",
+      "scope_and_credit": "The same fort definition serves each of the three parameters.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The empty family is feasible and has size zero.",
+      "clause": "fort-number",
+      "conclusion": "The natural-valued maximum is ft(G).",
+      "definitions": "The supremum of feasible family cardinalities is a maximum because there are finitely many families.",
+      "dependencies": "Cameron et al. v3, §2, p. 4, definition of ft and Observation 2.2.",
+      "hypotheses": "All members are forts and all distinct members are disjoint.",
+      "nonvacuity": "Any one fort in a nonempty graph gives a feasible one-member family.",
+      "quantifiers": "All finite families of forts, testing pairwise disjointness for distinct members.",
+      "scope_and_credit": "Replacing each fort by one of its minimal forts preserves the packing cardinality.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "For the empty graph the empty set meets the vacuous condition and achieves zero.",
+      "clause": "zero-forcing-number",
+      "conclusion": "The natural-valued infimum is the minimum cardinality of a transversal.",
+      "definitions": "Theorems 1.3 and 1.4 identify standard zero forcing with fort transversals.",
+      "dependencies": "Cameron et al. v3, Theorems 1.3 and 1.4, p. 2.",
+      "hypotheses": "The finite candidate set S must intersect every nonempty fort F. The whole vertex set supplies a feasible candidate.",
+      "nonvacuity": "The whole vertex set meets every nonempty fort, so the feasible cardinalities are nonempty.",
+      "quantifiers": "All finite vertex sets S and all forts F.",
+      "scope_and_credit": "Theorems 1.3 and 1.4 supply the equivalence with the stated color-change process.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "On the empty graph the unique weighting has total zero.",
+      "clause": "fractional-zero-forcing-number",
+      "conclusion": "The Lean real infimum is the fractional transversal optimum Z*(G).",
+      "definitions": "Every fort contains a minimal fort. Nonnegative weights make the two constraint systems equivalent. Truncation at one preserves feasibility. On the resulting compact feasible set the objective attains its infimum.",
+      "dependencies": "Cameron et al. v3, Section 2, Definition 2.3, p. 5.",
+      "hypotheses": "Weights are nonnegative. The sum over each fort is at least one.",
+      "nonvacuity": "The unit weighting is feasible, and zero is a lower bound for all totals.",
+      "quantifiers": "All real vertex weightings and all forts.",
+      "scope_and_credit": "The source uses the fractional fort-cover LP and states the packing dual in Definition 2.4.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The three numbers vanish for the empty graph. Theorem 4.15 gives the equivalence on trees.",
+      "clause": "equivalence",
+      "conclusion": "The target states the complete equivalence in Question 4.17.",
+      "definitions": "Ordinary and fort numbers are natural numbers. The left equality coerces Z(G) into the real numbers for comparison with Z*(G).",
+      "dependencies": "Cameron et al., arXiv:2310.17904v3, §4.1, Question 4.17, p. 16, inequality (2.2), and Mojallal, arXiv:2612.08785v1, Theorem 1.2 and Corollary 4.6.",
+      "hypotheses": "Finite simplicity is the only graph restriction.",
+      "nonvacuity": "Mojallal’s graph G₂,₂ has ft=1 and Z*=Z=2.",
+      "quantifiers": "The biconditional is evaluated for each finite simple graph.",
+      "scope_and_credit": "Thomas R. Cameron, Leslie Hogben, Franklin H. J. Kenter, Seyed Ahmad Mojallal, and Houston Schuerger ask the same question in arXiv:2310.17904v1 (2023), Question 4.10, p. 13. It is also Question 4.10 in v2 and Question 4.24 on p. 235 of the journal version. Cameron et al. establish the reverse implication. Mojallal refutes the forward implication.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "73c0a8f91e180d3fdd3e562233d7df79b7256270e76d1b3cdfc158d01646f705",
+  "repository": "lean4human/L4H-20261209-001414-795B-CameronFractionalZeroForcingFortEquality",
+  "reviewer_operation": "site-review-MfeRdUnSm867Az4wYzR1ZuOQ1rxmhgcfRGUN8zu_Bow",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The English and Chinese statement preserve the universal finite simple graph domain and both directions of Question 4.17. The frozen manuscript, submitted Lean input and registered target agree. A bijection with Fin n transports each fort, transversal, disjoint family and weighting. Finiteness gives the integral extrema, and clipping to the compact cube gives the fractional minimum. The five authors and the 2023 first preprint are verified. The journal version was directly verified. The original paper asks the question, proves its reverse implication, and settles the tree case. Mojallal’s separate later paper gives a counterexample to the forward implication.",
+  "source_digest": "961b93519f8cb74401083fbc50a185d2439c82ae55e00e9f69ff687e6dad9a87",
+  "target_id": "proposition"
+}
