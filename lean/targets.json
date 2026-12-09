@@ -9,5 +9,37 @@
   "harness_revision": "37a30f9844354f84a03ea53e59afca8da5f730cf",
   "repository": "lean4human/L4H-20261209-001414-795B-CameronFractionalZeroForcingFortEquality",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Does the following equivalence hold for every finite simple graph $G$?\n$$\nZ^*(G)=Z(G)\\quad\\Longleftrightarrow\\quad \\mathrm{ft}(G)=Z(G).\n$$",
+          "title": "Cameron et al.’s Question 4.17 on equality of fractional zero forcing, zero forcing, and fort numbers",
+          "value": "The question asks whether equality of the fractional fort-cover optimum and the integral zero forcing number forces a disjoint fort packing of that size."
+        },
+        "zh": {
+          "statement": "对每一个有限简单图 $G$，下列等价关系是否成立？\n$$\nZ^*(G)=Z(G)\\quad\\Longleftrightarrow\\quad \\mathrm{ft}(G)=Z(G).\n$$",
+          "title": "Cameron 等人的问题 4.17：分数零迫数、零迫数与堡垒数的相等关系",
+          "value": "此题询问，当堡垒分数覆盖的最优值等于整数零迫数时，是否必有同样大小的两两不交堡垒族。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Thomas R. Cameron",
+          "Leslie Hogben",
+          "Franklin H. J. Kenter",
+          "Seyed Ahmad Mojallal",
+          "Houston Schuerger"
+        ],
+        "locator": "arXiv:2310.17904v3, §4.1, Question 4.17, printed and PDF p. 16, following Table 4.1. The question is restated in §6.3, p. 23, and Table 6.2, p. 24.",
+        "path": "README.md",
+        "prior_credit": "Cameron, Hogben, Kenter, Mojallal, and Schuerger asked the question in 2023. Their inequality (2.2) in v3 proves that ft(G) = Z(G) implies Z*(G) = Z(G), and Theorem 4.15 gives the equivalence for trees. Mojallal disproves the other implication in Theorem 1.2 of arXiv:2612.08785v1. Corollary 4.6 gives the eleven-vertex example G₂,₂ with ft = 1 and Z* = Z = 2.",
+        "revision": "eb7e96a2051c04d681ecf8b17e2b88e66b361e09",
+        "sha256": "961b93519f8cb74401083fbc50a185d2439c82ae55e00e9f69ff687e6dad9a87"
+      },
+      "state": "preparing",
+      "target_digest": "9209297a56c023a5c7ea441df22304b99390af40ebacb658ea22445079859bc3"
+    }
+  }
 }
